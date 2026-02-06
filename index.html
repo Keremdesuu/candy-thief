@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>Şeker Hırsızı - Teyze Uyurken Ye!</title>
+    <meta name="description" content="Teyze arkasını dönmüşken şekerleri çal! Ama dikkat et, yakalanma!">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="start-content">
+            <h1 class="game-title">🍬 Şeker Hırsızı 🍬</h1>
+            <p class="subtitle">Teyze Uyurken Ye!</p>
+            <div class="grandma-preview">👵</div>
+            <button id="start-btn" class="btn btn-primary pulse">
+                <span>🎮</span> OYNA
+            </button>
+            <button id="how-to-play-btn" class="btn btn-secondary">
+                <span>📖</span> Nasıl Oynanır?
+            </button>
+        </div>
+        <div class="floating-candies">
+            <span class="float-candy" style="--delay: 0s; --x: 10%;">🍭</span>
+            <span class="float-candy" style="--delay: 1s; --x: 80%;">🍬</span>
+            <span class="float-candy" style="--delay: 2s; --x: 30%;">🍫</span>
+            <span class="float-candy" style="--delay: 3s; --x: 60%;">🧁</span>
+            <span class="float-candy" style="--delay: 4s; --x: 90%;">🎂</span>
+        </div>
+    </div>
+
+    <!-- How To Play Screen -->
+    <div id="how-to-play-screen" class="screen">
+        <div class="how-to-content">
+            <h2>📖 Nasıl Oynanır?</h2>
+            <div class="rules">
+                <div class="rule">
+                    <span class="rule-icon">👵</span>
+                    <p>Teyze <strong>arkasını döndüğünde</strong> şekerlere tıkla!</p>
+                </div>
+                <div class="rule">
+                    <span class="rule-icon">🚨</span>
+                    <p>Teyze <strong>sana bakarken</strong> tıklarsan yakalanırsın!</p>
+                </div>
+                <div class="rule">
+                    <span class="rule-icon">🍬</span>
+                    <p>Her şekerin farklı <strong>tıklama sayısı</strong> ve <strong>puanı</strong> var!</p>
+                </div>
+                <div class="rule">
+                    <span class="rule-icon">⚡</span>
+                    <p><strong>Power-up'ları</strong> topla, daha kolay ye!</p>
+                </div>
+            </div>
+            <h3>🍭 Şeker Türleri</h3>
+            <div class="candy-types">
+                <div class="candy-info">
+                    <span>🍬</span>
+                    <p>1 tık = 1 puan</p>
+                </div>
+                <div class="candy-info">
+                    <span>🍭</span>
+                    <p>3 tık = 5 puan</p>
+                </div>
+                <div class="candy-info">
+                    <span>🍫</span>
+                    <p>5 tık = 10 puan</p>
+                </div>
+                <div class="candy-info">
+                    <span>🧁</span>
+                    <p>7 tık = 20 puan</p>
+                </div>
+                <div class="candy-info">
+                    <span>🎂</span>
+                    <p>10 tık = 50 puan</p>
+                </div>
+            </div>
+            <button id="back-btn" class="btn btn-primary">
+                <span>⬅️</span> Geri
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <!-- HUD -->
+        <div class="hud">
+            <div class="hud-left">
+                <div class="score-display">
+                    <span class="score-icon">⭐</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="level-display">
+                    <span class="level-icon">📊</span>
+                    <span>Seviye: <span id="level">1</span></span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="combo-display" id="combo-display">
+                    <span>🔥 x<span id="combo">1</span></span>
+                </div>
+                <button id="pause-btn" class="btn-icon">⏸️</button>
+            </div>
+        </div>
+
+        <!-- Power-up indicators -->
+        <div class="power-up-bar" id="power-up-bar">
+            <!-- Active power-ups will be shown here -->
+        </div>
+
+        <!-- Grandma Area -->
+        <div class="grandma-area" id="grandma-area">
+            <div class="grandma" id="grandma">
+                <img src="grandma_sleeping.png" alt="Teyze uyuyor" class="grandma-img grandma-sleeping"
+                    id="grandma-sleeping">
+                <img src="grandma_looking.png" alt="Teyze bakıyor" class="grandma-img grandma-alert" id="grandma-alert">
+            </div>
+            <div class="warning-indicator" id="warning-indicator">
+                <span>⚠️ DİKKAT!</span>
+            </div>
+        </div>
+
+        <!-- Candy Area -->
+        <div class="candy-area" id="candy-area">
+            <!-- Candies will be spawned here -->
+        </div>
+
+        <!-- Power-ups spawn area -->
+        <div class="power-up-area" id="power-up-area">
+            <!-- Power-ups will spawn here -->
+        </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="screen overlay">
+        <div class="pause-content">
+            <h2>⏸️ Oyun Durdu</h2>
+            <button id="resume-btn" class="btn btn-primary">
+                <span>▶️</span> Devam Et
+            </button>
+            <button id="quit-btn" class="btn btn-secondary">
+                <span>🏠</span> Ana Menü
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="screen overlay">
+        <div class="game-over-content">
+            <div class="caught-animation" id="caught-animation">
+                <span class="caught-grandma">👵</span>
+                <span class="caught-text">YAKALADIN!</span>
+            </div>
+            <h2>💔 Oyun Bitti!</h2>
+            <div class="final-stats">
+                <div class="stat">
+                    <span class="stat-label">Toplam Puan</span>
+                    <span class="stat-value" id="final-score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Ulaşılan Seviye</span>
+                    <span class="stat-value" id="final-level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">En Yüksek Kombo</span>
+                    <span class="stat-value" id="final-combo">1</span>
+                </div>
+            </div>
+            <div class="high-score-display" id="high-score-display">
+                <span>🏆 En Yüksek Skor: <span id="high-score">0</span></span>
+            </div>
+            <button id="retry-btn" class="btn btn-primary pulse">
+                <span>🔄</span> Tekrar Oyna
+            </button>
+            <button id="menu-btn" class="btn btn-secondary">
+                <span>🏠</span> Ana Menü
+            </button>
+        </div>
+    </div>
+
+    <!-- Level Up Popup -->
+    <div id="level-up-popup" class="popup">
+        <div class="popup-content level-up">
+            <h2>🎉 SEVİYE ATLADIN!</h2>
+            <div class="new-level" id="new-level-display">2</div>
+            <p>Teyze artık daha dikkatli!</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

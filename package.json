@@ -1,0 +1,23 @@
+{
+  "name": "candy-thief-game",
+  "version": "1.0.0",
+  "description": "Şeker Hırsızı - Teyze Uyurken Ye! Eğlenceli mobil oyun.",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'No build needed'",
+    "start": "npx http-server . -p 8080 -c-1"
+  },
+  "keywords": [
+    "game",
+    "mobile",
+    "candy",
+    "android"
+  ],
+  "author": "Candy Thief Games",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^8.0.2",
+    "@capacitor/cli": "^8.0.2",
+    "@capacitor/core": "^8.0.2"
+  }
+}

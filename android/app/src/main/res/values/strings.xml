@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Seker Hirsizi</string>
+    <string name="title_activity_main">Seker Hirsizi</string>
+    <string name="package_name">com.candythief.game</string>
+    <string name="custom_url_scheme">com.candythief.game</string>
+</resources>
